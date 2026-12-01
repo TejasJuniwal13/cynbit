@@ -39,7 +39,7 @@ export default function Navbar() {
           href="/"
           className="brand"
           aria-label="Cynbit home"
-          // scroll={true}
+          scroll={true}
           onClick={() => setMenuOpen(false)}
         >
           <span className="brand-mark">C</span>
