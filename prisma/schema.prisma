@@ -47,3 +47,25 @@ model ProductDemoRequest {
   @@index([status])
   @@map("product_demo_requests")
 }
+
+
+model JobApplication {
+  id             String   @id @default(cuid())
+  jobTitle       String
+  fullName       String
+  email          String
+  phone          String?
+  linkedinUrl    String?
+  portfolioUrl   String?
+  resumeUrl      String
+  motivation     String?
+  status         String   @default("NEW")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([jobTitle])
+  @@index([email])
+  @@index([createdAt])
+  @@index([status])
+  @@map("job_applications")
+}
