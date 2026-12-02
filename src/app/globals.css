@@ -6665,6 +6665,12 @@ svg {
   line-height: 1.6;
 }
 
+.demo-success-message {
+  color: #159b85;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
 /* =========================================
    CLOSING CTA
 ========================================= */
