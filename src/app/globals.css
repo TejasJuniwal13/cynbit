@@ -8381,6 +8381,29 @@ svg {
   left: 0;
 }
 
+
+.application-error {
+  color: #dc4444;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.application-success {
+  padding: 28px 0 12px;
+}
+
+.application-success h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.application-success p {
+  color: var(--career-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+
 /* =========================================
    CLOSING CTA
 ========================================= */
