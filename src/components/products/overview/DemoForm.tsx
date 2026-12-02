@@ -1,38 +1,80 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { products } from "./productData";
 
 export default function ProductDemoForm() {
-  const [selectedProduct, setSelectedProduct] = useState("Cynbit Studio");
+  const formRef = useRef<HTMLFormElement>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [selectedProduct, setSelectedProduct] = useState("Cynbit Studio");
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const form = new FormData(event.currentTarget);
+    setLoading(true);
+    setError("");
+    setSubmitted(false);
 
-    const name = String(form.get("name") || "");
-    const email = String(form.get("email") || "");
-    const company = String(form.get("company") || "");
-    const message = String(form.get("message") || "");
+    const form = formRef.current;
+    if (!form) return;
 
-    const subject = encodeURIComponent(`Demo Request — ${selectedProduct}`);
+    const formData = new FormData(form);
 
-    const body = encodeURIComponent(
-      `Product: ${selectedProduct}\n` +
-        `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Company: ${company}\n\n` +
-        `Message:\n${message}`
-    );
+    const payload = {
+      product: selectedProduct,
+      fullName: String(formData.get("name") || "").trim(),
+      workEmail: String(formData.get("email") || "").trim(),
+      companyName: String(formData.get("company") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+    };
 
-    window.location.href =
-      `mailto:opportunities@cynbit.in?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch("/api/product-demo", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Unable to submit your demo request."
+        );
+      }
+
+      // Clear every form field after successful submission.
+      form.reset();
+
+      // Reset selected product.
+      setSelectedProduct("Cynbit Studio");
+
+      // Show success message.
+      setSubmitted(true);
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <form className="demo-form" onSubmit={handleSubmit}>
+    <form
+      ref={formRef}
+      className="demo-form"
+      onSubmit={handleSubmit}
+    >
       <div className="demo-form-heading">
         <span>PRODUCT DEMONSTRATION</span>
         <h3>Request a demo.</h3>
@@ -63,6 +105,8 @@ export default function ProductDemoForm() {
             name="name"
             placeholder="e.g. Alex Thorne"
             required
+            minLength={2}
+            maxLength={150}
           />
         </div>
 
@@ -74,6 +118,7 @@ export default function ProductDemoForm() {
             type="email"
             placeholder="alex@company.com"
             required
+            maxLength={255}
           />
         </div>
       </div>
@@ -84,6 +129,7 @@ export default function ProductDemoForm() {
           id="demo-company"
           name="company"
           placeholder="e.g. Acme Corp"
+          maxLength={200}
         />
       </div>
 
@@ -94,15 +140,39 @@ export default function ProductDemoForm() {
           name="message"
           rows={4}
           placeholder="Tell us about your business or goals..."
+          required
+          minLength={10}
+          maxLength={10000}
         />
       </div>
 
-      <button className="demo-submit" type="submit">
-        Request {selectedProduct} Demo <span>→</span>
+      {error && (
+        <p className="demo-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {submitted && (
+        <p className="demo-success-message" role="status">
+          ✓ Your demo request has been submitted successfully!
+        </p>
+      )}
+
+      <button
+        className="demo-submit"
+        type="submit"
+        disabled={loading}
+      >
+        {loading
+          ? "Submitting..."
+          : `Request ${selectedProduct} Demo`}
+        {!loading && <span>→</span>}
       </button>
 
       <small className="demo-note">
-        Your email app will open with your request ready to send.
+        {loading
+          ? "Please wait while we submit your request..."
+          : "Your information will be securely submitted to the Cynbit team."}
       </small>
     </form>
   );
