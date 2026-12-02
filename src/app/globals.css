@@ -9522,6 +9522,17 @@ svg {
   font-size: 11px;
 }
 
+.inquiry-error {
+  color: #dc4545;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.inquiry-submit-row button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* =========================================
    CONTACT DETAILS
 ========================================= */
