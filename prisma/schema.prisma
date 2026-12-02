@@ -26,3 +26,24 @@ model ContactInquiry {
   @@index([status])
   @@map("contact_inquiries")
 }
+
+
+model ProductDemoRequest {
+  id             String   @id @default(cuid())
+
+  product        String
+  fullName       String
+  workEmail      String
+  companyName    String?
+  message        String
+
+  status         String   @default("NEW")
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([product])
+  @@index([createdAt])
+  @@index([status])
+  @@map("product_demo_requests")
+}
