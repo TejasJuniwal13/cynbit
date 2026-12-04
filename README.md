@@ -7,7 +7,7 @@ The project focuses on improving the user experience, visual design, navigation,
 
 ## Live Demo
 
-🔗 **Live Website:** [Add your Vercel URL]
+🔗 **Live Website:** https://cynbit-delta.vercel.app 
 
 ## Tech Stack
 
